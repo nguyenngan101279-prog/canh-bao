@@ -1,0 +1,55 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local lightningEvent = ReplicatedStorage:WaitForChild("LightningStrike")
+
+-- Tạo GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "LightningWarning"
+gui.ResetOnSpawn = false
+gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Bảng cảnh báo
+local warning = Instance.new("TextLabel")
+warning.Name = "Warning"
+warning.Size = UDim2.new(0, 420, 0, 90)
+warning.Position = UDim2.new(0.5, -210, 0, -110)
+warning.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+warning.BackgroundTransparency = 0.1
+warning.TextColor3 = Color3.fromRGB(255, 230, 0)
+warning.TextStrokeTransparency = 0
+warning.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+warning.Font = Enum.Font.GothamBold
+warning.TextScaled = true
+warning.Text = "⚡ SÉT ĐÃ ĐÁNH! ⚡"
+warning.Visible = true
+warning.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = warning
+
+-- Khi có sét đánh
+lightningEvent.OnClientEvent:Connect(function()
+	-- Hiện bảng
+	warning.Position = UDim2.new(0.5, -210, 0, -110)
+
+	local showTween = TweenService:Create(
+		warning,
+		TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{Position = UDim2.new(0.5, -210, 0, 30)}
+	)
+
+	showTween:Play()
+
+	task.wait(3)
+
+	-- Ẩn bảng
+	local hideTween = TweenService:Create(
+		warning,
+		TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.In),
+		{Position = UDim2.new(0.5, -210, 0, -110)}
+	)
+
+	hideTween:Play()
+end)
